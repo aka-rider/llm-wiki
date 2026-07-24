@@ -1,0 +1,4 @@
+* text=auto
+*.md text eol=lf
+# archive/ originals are byte-immutable — never eol-convert them, .md included
+archive/** -text

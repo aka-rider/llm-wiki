@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "wiki": {
+      "command": "./uv",
+      "args": ["run", "--project", ".claude/lib/wiki_mcp", "wiki-mcp"]
+    },
+    "markdownify": {
+      "command": "./uv",
+      "args": ["run", "--project", ".claude/lib/markdownify_mcp", "markitdown-mcp"]
+    }
+  }
+}

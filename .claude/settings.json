@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(wiki/**)",
+      "Edit(archive/**)"
+    ],
+    "allow": [
+      "mcp__markdownify__convert_to_markdown",
+      "WebFetch(domain:www.youtube.com)",
+      "mcp__wiki__ingest",
+      "mcp__wiki__find",
+      "mcp__wiki__mint",
+      "mcp__wiki__write",
+      "mcp__wiki__merge",
+      "mcp__wiki__housekeep",
+      "Bash(./uv run --project .claude/lib/wiki_mcp pytest*)",
+      "Bash(./uv run --project .claude/lib/wiki_mcp python3 .claude/lib/wiki_graph.py*)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "wiki",
+    "markdownify"
+  ]
+}

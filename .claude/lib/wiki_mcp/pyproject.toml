@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wiki-mcp"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.12,<2",
+    "pyyaml>=6.0.3",
+    "onnxruntime>=1.20",
+    "tokenizers>=0.20",
+    "huggingface_hub>=0.25",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+wiki-mcp = "wiki_mcp.server:main"
+wiki-model-fetch = "wiki_mcp.model_cli:main"
+wiki-migrate = "wiki_mcp.migrate_cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.uv]
+# Every third-party package below is pinned to wheel-only installs — a
+# package with no prebuilt wheel for this platform/Python fails resolution
+# instead of silently building from an sdist (arbitrary code at install
+# time). Kept as the FULL transitive closure of `uv lock`'s resolution, not
+# just the direct dependencies — extend this list whenever `uv add`/`uv
+# lock` introduces a new transitive package (verify with
+# `uv lock --project .claude/lib/wiki_mcp` then re-check every non-`wiki-mcp`
+# `name = ` line in uv.lock is listed here).
+no-build-package = [
+    "mcp", "pyyaml",
+    "onnxruntime", "tokenizers", "huggingface-hub", "numpy",
+    "annotated-types", "anyio", "attrs", "certifi", "cffi", "click",
+    "colorama", "cryptography", "exceptiongroup",
+    "filelock", "flatbuffers", "fsspec", "h11", "hf-xet", "httpcore",
+    "httpx", "httpx-sse", "idna", "iniconfig",
+    "jsonschema", "jsonschema-specifications", "mpmath", "packaging",
+    "pluggy", "protobuf", "pycparser", "pydantic", "pydantic-core",
+    "pydantic-settings", "pygments", "pyjwt", "pytest", "python-dotenv",
+    "python-multipart", "pywin32", "referencing", "rpds-py", "sse-starlette",
+    "starlette", "sympy", "tomli", "tqdm", "typing-extensions",
+    "typing-inspection", "uvicorn",
+]
+
+[tool.wiki-mcp]
+# The ONE model path (`.wiki/models/`) and ONE fetch script
+# (`wiki-model-fetch`) — critic finding B2. Pin both the repo revision AND
+# the exact filenames so a fresh `wiki-model-fetch` run is byte-reproducible
+# and never silently picks up an upstream re-upload. Read by
+# `wiki_mcp/model_cli.py` via `tomllib` — never hand-duplicated in code.
+embedding-model = "onnx-community/embeddinggemma-300m-ONNX"
+embedding-revision = "5090578d9565bb06545b4552f76e6bc2c93e4a66"
+embedding-files = [
+    "config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "onnx/model_quantized.onnx",
+    "onnx/model_quantized.onnx_data",
+]

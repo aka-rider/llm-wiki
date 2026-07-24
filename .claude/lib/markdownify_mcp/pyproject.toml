@@ -1,0 +1,10 @@
+[project]
+name = "markdownify-mcp-runner"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "markitdown-mcp>=0.0.1a4",
+]
+
+[tool.uv]
+no-build = true
